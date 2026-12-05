@@ -4,11 +4,11 @@ from fastapi import Depends, UploadFile
 
 from database import Database, get_db
 from database.query import (
+    delete_resume,
     get_resumes,
     insert_resume,
     select_resume_by_filename,
     select_resume_by_id,
-    delete_resume,
 )
 from schemas import Resume, ResumeSchema
 

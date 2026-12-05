@@ -11,7 +11,7 @@ from database.repositories import (
     get_resume_repository,
 )
 from llm import CV_RATE_PROMPT, CV_SKILLS_PROMPT, Opencode, get_opencode
-from schemas import ResumeRatingResponse, ResumesResponse, Resume
+from schemas import Resume, ResumeRatingResponse, ResumesResponse
 from utils import MAX_FILE_SIZE_BYTES, CursorPagination, Quard, get_quard
 
 

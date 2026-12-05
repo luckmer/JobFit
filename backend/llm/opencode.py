@@ -1,8 +1,7 @@
 from llm.auth import ServerAuth
 from llm.errors import LLMClientError, LLMModelError
 
-from .client import LLMClient, get_llm_client
-from .schemas import SessionResponse, ModelsResponse
+from .schemas import ModelsResponse, SessionResponse
 from .server import LLMServer, get_llm_server
 
 

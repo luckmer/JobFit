@@ -1,6 +1,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
+
 from schemas import insertModelSchema
 from services import OpencodeService, get_opencode_service
 

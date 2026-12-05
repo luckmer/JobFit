@@ -4,9 +4,9 @@ from typing import Annotated
 from fastapi import Depends, HTTPException, status
 
 from database.repositories import LLMRepository, get_llm_repository
-from llm.schemas import ModelOut, ModelCapabilitiesOut, ModelLimitsOut
 from llm import Opencode, get_opencode
-from schemas import insertModelSchema, ActiveModelResponse
+from llm.schemas import ModelCapabilitiesOut, ModelLimitsOut, ModelOut
+from schemas import ActiveModelResponse, insertModelSchema
 from utils import Quard, get_quard
 
 

@@ -8,11 +8,11 @@ from llm.errors import LLMClientUnknownType, LLMUnavailable
 
 from .config import Settings
 from .schemas import (
+    InterruptedResponse,
     MessageResponse,
+    ModelsResponse,
     PromptResponse,
     SessionResponse,
-    ModelsResponse,
-    InterruptedResponse,
 )
 
 

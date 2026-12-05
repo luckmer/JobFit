@@ -1,5 +1,6 @@
-from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 
@@ -173,7 +174,7 @@ class Compatibility(CamelModel):
 class ProviderSettings(CamelModel):
     api_key: str
     base_url: str = Field(alias="baseURL")
-    provider: str
+    provider: str | None = None
 
 
 class Capabilities(CamelModel):

@@ -1,3 +1,4 @@
+from llm import LLMClient, get_llm_client
 from llm.auth import ServerAuth
 from llm.errors import LLMClientError, LLMModelError
 

@@ -9,7 +9,7 @@ import { ALL_CATEGORIES, SORT_OPTIONS } from "@static/constants";
 import { Loader2, Plus } from "lucide-react";
 import { type FC, useMemo } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { type IFiltersForm, ResumesFilters } from "./ResumesFilters";
+import { type IFiltersForm, ResumesFilters } from "./Sections/ResumesFilters";
 
 export interface IProps {
   onClickAddResume: () => void;

@@ -28,3 +28,7 @@ class ResumesResponse(BaseModel):
 
 class ResumeRatingResponse(BaseModel):
     rating: str
+
+
+class AnalyzeCareerResponse(BaseModel):
+    response: str

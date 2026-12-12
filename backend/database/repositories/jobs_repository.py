@@ -6,19 +6,19 @@ from fastapi import Depends
 from database import Database, get_db
 from database.query import (
     clear_duplicate_refs,
+    delete_job_application_by_job_id,
     delete_job_by_id,
     delete_job_events_by_job_id,
-    delete_job_application_by_job_id,
     get_job_by_id_query,
     get_user_recent_jobs_query,
+    insert_job_application,
     insert_job_event,
     insert_job_offer,
-    insert_job_application,
 )
 from schemas.job_schema import (
+    AppliocationsPayloadSchema,
     CreateJobSchema,
     JobPayloadSchema,
-    AppliocationsPayloadSchema,
     JobSchema,
 )
 

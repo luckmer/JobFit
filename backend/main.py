@@ -5,7 +5,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from database import db
 from llm import opencode
-from routes import health_router, jobs_router, opencode_router, resume_router
+from routes import (
+    health_router,
+    jobs_router,
+    opencode_router,
+    resume_router,
+    statistics_router,
+)
 
 
 @asynccontextmanager
@@ -35,3 +41,4 @@ app.include_router(health_router)
 app.include_router(jobs_router)
 app.include_router(resume_router)
 app.include_router(opencode_router)
+app.include_router(statistics_router)

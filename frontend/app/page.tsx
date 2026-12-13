@@ -38,6 +38,7 @@ const OverviewRoot = () => {
     dispatch(uiActions.setOpenNewApplicationModal(true));
   };
 
+
   const onClickReloadBoardAction = () => {
     dispatch(jobActions.clearJobs());
     dispatch(jobActions.fetchJobs());

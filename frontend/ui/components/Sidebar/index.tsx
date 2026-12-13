@@ -5,7 +5,6 @@ import {
   ChartColumnDecreasing,
   FileText,
   LayoutDashboard,
-  ScanSearch,
   Settings,
   Sparkles,
 } from "lucide-react";
@@ -15,7 +14,6 @@ import type { FC } from "react";
 const data = [
   { href: "/", name: "Overview", icon: LayoutDashboard },
   { href: "/resumes", name: "My resumes", icon: FileText },
-  { href: "/matcher", name: "AI Resume Matcher", icon: ScanSearch },
   { href: "/assistant", name: "Career Assistant", icon: Bot },
   { href: "/statistics", name: "Statistics", icon: ChartColumnDecreasing },
   { href: "/settings", name: "Settings", icon: Settings },

@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from fastapi import Depends, HTTPException, status
 
 from database.repositories import StatisticsRepository, get_statistics_repository
-from schemas import StatsEventResponse
+from schemas import StatsEventResponse, StatsOverviewResponse
 from utils import CursorPagination
 
 
@@ -13,7 +13,11 @@ class StatisticsService:
         self.statistics_repository = statistics_repository
 
     def overview(self):
-        pass
+        resume_usage = self.statistics_repository.count_resume_usage()
+
+        return StatsOverviewResponse(
+            resume_usage=resume_usage,
+        )
 
     def activity(
         self,

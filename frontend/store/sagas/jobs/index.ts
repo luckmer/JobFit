@@ -1,10 +1,12 @@
 import { createJobApi, deleteJobApi, getJobsApi, patchJobApi } from "@api/jobs";
+import type { ResumeUsage, StageActivity } from "@interfaces/statistics/types";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { jobActions, type PayloadTypes } from "@store/reducers/jobs";
+import { statisticsActions } from "@store/reducers/statistics";
 import { jobsSelector } from "@store/selectors/jobs";
+import { resumeUsageKey } from "@store/selectors/statistics";
 import { format } from "date-fns";
 import { all, call, debounce, put, select, takeEvery } from "typed-redux-saga";
-
 export function* fetchJobs() {
   const data = yield* call(getJobsApi);
 
@@ -42,6 +44,16 @@ export function* updateJobStage(
     yield* call(patchJobApi, parseInt(action.payload.id, 10), {
       job_payload: jobPayload,
     });
+
+    const stage: StageActivity = {
+      company: job.company,
+      event_date: format(action.payload.date, "yyyy-MM-dd"),
+      stage: job.stage,
+      job_id: job.id,
+      id: job.id,
+    };
+
+    yield* put(statisticsActions.addStageActivity(stage));
   } catch (err) {
     console.error("failed to patch job", err);
     yield* put(
@@ -59,6 +71,42 @@ export function* createJob(action: PayloadAction<PayloadTypes["createJob"]>) {
   try {
     const job = yield* call(createJobApi, action.payload);
     yield* put(jobActions.setJob(job));
+
+    const resumeId = Number(action.payload?.resumeID);
+    if (!resumeId) {
+      return;
+    }
+
+    const usageMap: Record<number, ResumeUsage> = yield* select(resumeUsageKey);
+    const currentUsage = usageMap[resumeId];
+
+    if (!currentUsage) {
+      return;
+    }
+
+    const { stage } = action.payload;
+
+    const updatedUsage: ResumeUsage = {
+      ...currentUsage,
+      used: currentUsage.used + 1,
+      offers: currentUsage.offers + (stage === "offer" ? 1 : 0),
+      interviewed:
+        currentUsage.interviewed + (stage === "techInterview" ? 1 : 0),
+    };
+
+    yield* put(
+      statisticsActions.updateResumeUsage({ resumeUsage: updatedUsage }),
+    );
+
+    yield* put(
+      statisticsActions.addStageActivity({
+        company: job.company,
+        event_date: format(Date.now(), "yyyy-MM-dd"),
+        stage: job.stage,
+        job_id: job.id,
+        id: job.id,
+      }),
+    );
   } catch (err) {
     console.error("failed to create job", err);
   }

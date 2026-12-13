@@ -4,12 +4,17 @@ import EmptyState from "@components/EmptyState";
 import { ProgressStat } from "@components/ProgressStat";
 import SectionHeader from "@components/SectionHeader";
 import { Typography } from "@components/Typography";
+import type { Pipeline } from "@interfaces/statistics/types";
 import { PieChart } from "lucide-react";
 import type { FC } from "react";
 
 export type IProps = {
-  pipelineStages: Record<string, number>;
-  pipelineChartData: any[];
+  pipelineStages: Pipeline;
+  pipelineChartData: {
+    name: string;
+    value: number;
+    color: string;
+  }[];
 };
 
 const PipelineSection: FC<IProps> = ({ pipelineStages, pipelineChartData }) => {
@@ -32,38 +37,49 @@ const PipelineSection: FC<IProps> = ({ pipelineStages, pipelineChartData }) => {
             />
             <div className="space-y-0.5">
               <ProgressStat
-                label="Wishlist"
-                value={pipelineStages.wishlist ?? 0}
+                label="New"
+                value={pipelineStages?.new ?? 0}
+                colorClassName="bg-faint"
               />
               <ProgressStat
-                label="Applied"
-                value={pipelineStages.applied ?? 0}
+                label="Ranked"
+                value={pipelineStages?.ranked ?? 0}
                 colorClassName="bg-s-blue"
               />
               <ProgressStat
+                label="Applied"
+                value={pipelineStages?.applied ?? 0}
+                colorClassName="bg-primary"
+              />
+              <ProgressStat
                 label="Screening"
-                value={pipelineStages.screening ?? 0}
+                value={pipelineStages?.screening ?? 0}
+                colorClassName="bg-s-amber"
+              />
+              <ProgressStat
+                label="Tech interview"
+                value={pipelineStages?.techInterview ?? 0}
                 colorClassName="bg-s-purple"
               />
               <ProgressStat
-                label="Interview"
-                value={pipelineStages.interview ?? 0}
-                colorClassName="bg-s-amber"
-              />
-              <ProgressStat
-                label="Technical interview"
-                value={pipelineStages.technicalInterview ?? 0}
-                colorClassName="bg-s-amber"
+                label="Final round"
+                value={pipelineStages?.finalRound ?? 0}
+                colorClassName="bg-s-purple"
               />
               <ProgressStat
                 label="Offer"
-                value={pipelineStages.offer ?? 0}
+                value={pipelineStages?.offer ?? 0}
                 colorClassName="bg-s-teal"
               />
               <ProgressStat
                 label="Rejected"
-                value={pipelineStages.rejected ?? 0}
-                colorClassName="bg-destructive"
+                value={pipelineStages?.rejected ?? 0}
+                colorClassName="bg-s-red"
+              />
+              <ProgressStat
+                label="Skipped"
+                colorClassName="bg-faint"
+                value={pipelineStages?.skipped ?? 0}
               />
             </div>
           </div>

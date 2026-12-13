@@ -3,6 +3,7 @@ import { setupListeners } from "@reduxjs/toolkit/query";
 import { jobActions } from "@store/reducers/jobs";
 import { opencodeActions } from "@store/reducers/opencode";
 import { resumeActions } from "@store/reducers/resume";
+import { statisticsActions } from "@store/reducers/statistics";
 import makeStore, { type AppStore } from "@store/store";
 import type { FC, ReactNode } from "react";
 import { useEffect, useRef } from "react";
@@ -46,6 +47,8 @@ export const RootStoreProvider: FC<IProps> = ({ children }) => {
     dispatch(resumeActions.fetchResumes());
     dispatch(opencodeActions.fetchModels());
     dispatch(opencodeActions.fetchActiveModel());
+    dispatch(statisticsActions.fetchOverviewStatistics());
+    dispatch(statisticsActions.fetchStageActivity());
   }, [dispatch]);
 
   return children;

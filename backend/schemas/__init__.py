@@ -19,7 +19,12 @@ from .resume_schema import (
     ResumeSchema,
     ResumesResponse,
 )
-from .statistics_schema import StatsEventResponse, StatsEventSchema
+from .statistics_schema import (
+    StatsEventResponse,
+    StatsEventSchema,
+    StatsOverviewResponse,
+    StatsResumeUsage,
+)
 
 __all__ = [
     "CreateJobSchema",
@@ -39,4 +44,6 @@ __all__ = [
     "AnalyzeCareerResponse",
     "StatsEventSchema",
     "StatsEventResponse",
+    "StatsOverviewResponse",
+    "StatsResumeUsage",
 ]

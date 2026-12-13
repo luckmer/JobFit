@@ -17,6 +17,7 @@ from .llm_query import (
     insert_llm_model,
 )
 from .resume_query import (
+    count_resume_usage,
     delete_resume,
     get_resumes,
     insert_resume,
@@ -44,4 +45,5 @@ __all__ = [
     "delete_resume",
     "select_resume_by_id",
     "get_job_events",
+    "count_resume_usage",
 ]

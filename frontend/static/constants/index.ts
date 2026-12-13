@@ -1,3 +1,5 @@
+import type { ColumnId as ColumnIdType } from "@interfaces/overview/types";
+import type { Period } from "@interfaces/statistics/types";
 export const COLUMN_IDS = [
   "new",
   "ranked",
@@ -51,3 +53,33 @@ export const SORT_OPTIONS = [
   "Recently updated",
   "A–Z",
 ] as const;
+
+export const STAGE_CONFIG: Record<
+  ColumnIdType,
+  { name: string; color: string }
+> = {
+  new: { name: "New", color: "#6b7280" },
+  ranked: { name: "Ranked", color: "#4da6ff" },
+  applied: { name: "Applied", color: "#6366f1" },
+  screening: { name: "Screening", color: "#eab354" },
+  techInterview: { name: "Tech interview", color: "#b48afa" },
+  finalRound: { name: "Final round", color: "#b48afa" },
+  offer: { name: "Offer", color: "#2dd4bf" },
+  rejected: { name: "Rejected", color: "#f87171" },
+  skipped: { name: "Skipped", color: "#71717a" },
+};
+
+export const ALL_TIME = "All time";
+export const PERIOD_TO_TITLE: Record<Period, string> = {
+  "7d": "Last 7 days",
+  "30d": "Last 30 days",
+  "90d": "Last 90 days",
+  "12m": "Last 12 months",
+};
+
+export const PERIOD_TO_DAYS: Record<Period, number> = {
+  "7d": 7,
+  "30d": 30,
+  "90d": 90,
+  "12m": 365,
+};

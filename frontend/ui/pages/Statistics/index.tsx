@@ -4,6 +4,19 @@ import { Button } from "@components/Buttons/Button";
 import { Dropdown } from "@components/Dropdown";
 import { Input } from "@components/Input";
 import { Typography } from "@components/Typography";
+import type { Outcome } from "@interfaces/overview/types";
+import type { Resume } from "@interfaces/resume/types";
+import type {
+  Pipeline,
+  ResumeUsage,
+  StageActivity,
+} from "@interfaces/statistics/types";
+import {
+  ALL_TIME,
+  COLUMN_ID_TO_TITLE,
+  COLUMN_IDS,
+  PERIOD_TO_TITLE,
+} from "@static/constants";
 import { Search, X } from "lucide-react";
 import type { FC } from "react";
 import NeedsAttentionSection from "./Sections/NeedsAttentionSection";
@@ -13,24 +26,26 @@ import ResumeUsageSection from "./Sections/ResumeUsageSection";
 import StageActivitySection from "./Sections/StageActivitySection";
 import SubmissionsSection from "./Sections/SubmissionsSection";
 
-const filters = [
-  { placeholder: "All time", className: "w-full sm:w-[180px]" },
-  { placeholder: "All stages", className: "w-full sm:w-[160px]" },
-  { placeholder: "All resumes", className: "w-full sm:w-[160px]" },
-];
-
 export type IProps = {
-  outcomes: Record<string, number>;
-  resumes: any[];
-  submissions: any[];
-  pipelineStages: Record<string, number>;
-  pipelineChartData: any[];
+  outcomes: Record<Outcome, number>;
+  resumes: (Resume & { usage: ResumeUsage })[];
+  submissions: unknown[];
+  applicationSent: string;
+  pipelineStages: Pipeline;
+  stageActivity: StageActivity[];
+  pipelineChartData: {
+    name: string;
+    value: number;
+    color: string;
+  }[];
 };
 
 const Statistics: FC<IProps> = ({
   outcomes,
   pipelineChartData,
+  applicationSent,
   pipelineStages,
+  stageActivity,
   resumes,
   submissions,
 }) => {
@@ -51,17 +66,35 @@ const Statistics: FC<IProps> = ({
           </div>
         </div>
       </section>
-      <section className="flex shrink-0 flex-col gap-3 border-b border-border bg-muted/30 px-6 py-3 sm:flex-row sm:items-center">
+      <section className="flex shrink-0 flex-col gap-3 border-b border-border bg-muted/30 px-6 py-3 lg:flex-row lg:items-center">
         <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input className="w-full pl-9" placeholder="Search company" />
         </div>
         <div className="flex items-center gap-2">
-          {filters.map(({ placeholder, className }) => (
-            <div key={placeholder} className={className}>
-              <Dropdown data={[]} placeholder={placeholder} />
-            </div>
-          ))}
+          <div key="All time" className="w-full lg:w-45">
+            <Dropdown
+              data={[ALL_TIME, ...Object.values(PERIOD_TO_TITLE)]}
+              placeholder="All time"
+            />
+          </div>
+          <div key="All stages" className="w-full lg:w-40">
+            <Dropdown
+              data={COLUMN_IDS}
+              activeElement={COLUMN_ID_TO_TITLE[""] ?? undefined}
+              onSelect={() => {
+                // field.onChange(TITLE_TO_COLUMN_ID[option]);
+              }}
+              placeholder="All stages"
+            />
+          </div>
+          <div key="All resumes" className="w-full lg:w-40">
+            <Dropdown
+              data={resumes.map((resume) => resume.title)}
+              placeholder="All resumes"
+            />
+          </div>
+
           {hasActiveFilters && (
             <Button
               variant="ghost"
@@ -81,10 +114,13 @@ const Statistics: FC<IProps> = ({
             pipelineChartData={pipelineChartData}
           />
           <NeedsAttentionSection />
-          <OutcomesSection outcomes={outcomes} />
+          <OutcomesSection
+            outcomes={outcomes}
+            applicationSent={applicationSent}
+          />
           <SubmissionsSection submissions={submissions} />
           <ResumeUsageSection resumes={resumes} />
-          <StageActivitySection />
+          <StageActivitySection stageActivity={stageActivity} />
         </div>
       </div>
     </main>

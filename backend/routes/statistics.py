@@ -8,13 +8,13 @@ from services import StatisticsService, get_statistics_service
 router = APIRouter(prefix="/v1/statistics", tags=["stats"])
 
 
-# @router.get("/overview")
-# def overview(
-#     statistics_service: Annotated[StatisticsService, Depends(get_statistics_service)],
-# ):
-#     """resume usage"""
-#     return statistics_service.overview()
-#
+@router.get("/overview")
+def overview(
+    statistics_service: Annotated[StatisticsService, Depends(get_statistics_service)],
+):
+    return statistics_service.overview()
+
+
 #
 # @router.get("/activity")
 # def activity(

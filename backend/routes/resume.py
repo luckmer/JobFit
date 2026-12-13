@@ -25,6 +25,16 @@ async def rate_resume_by_filename(
     return await resume_service.rate_resume(filename, url)
 
 
+@router.post("/analyze")
+async def analyze_career(
+    filename: str,
+    role: str,
+    description: str,
+    resume_service: Annotated[ResumeService, Depends(get_resume_service)],
+):
+    return await resume_service.analyze_career(filename, role, description)
+
+
 @router.get("/")
 def get_resume(
     resume_service: Annotated[ResumeService, Depends(get_resume_service)],

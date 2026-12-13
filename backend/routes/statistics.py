@@ -1,13 +1,39 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
-router = APIRouter(prefix="v1/statistics", tags=["statistics"])
+from schemas import StatsEventResponse
 from services import StatisticsService, get_statistics_service
 
+router = APIRouter(prefix="/v1/statistics", tags=["stats"])
 
-@router.get("")
-async def init(
+
+@router.get("/overview")
+def overview(
     statistics_service: Annotated[StatisticsService, Depends(get_statistics_service)],
 ):
-    pass
+    return statistics_service.overview()
+
+
+#
+# @router.get("/activity")
+# def activity(
+#     statistics_service: Annotated[StatisticsService, Depends(get_statistics_service)],
+#     date_from: Annotated[date, Query(alias="dateFrom")],
+#     date_to: Annotated[date, Query(alias="dateTo")],
+#     interval: Literal["week", "month"] = "week",
+# ):
+#     """Submission activity"""
+#
+#     return statistics_service.activity(date_from, date_to, interval)
+#
+
+
+@router.get("/events")
+def events(
+    statistics_service: Annotated[StatisticsService, Depends(get_statistics_service)],
+    cursor: Annotated[str | None, Query()] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> StatsEventResponse:
+    """activity stage"""
+    return statistics_service.events(cursor, limit)

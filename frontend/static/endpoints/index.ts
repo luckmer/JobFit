@@ -2,6 +2,7 @@ import {
   JOBS_ENDPOINT,
   OPENCODE_ENDPOINT,
   RESUME_ENDPOINT,
+  STATISTICS_ENPOINT,
 } from "@interfaces/endpoints/enums";
 
 export const ENDPOINTS = {
@@ -14,4 +15,6 @@ export const ENDPOINTS = {
   [OPENCODE_ENDPOINT.OPENCODE_MODELS]: "v1/opencode",
   [OPENCODE_ENDPOINT.OPENCODE_ACTIVE_MODEL]: "v1/opencode/active",
   [OPENCODE_ENDPOINT.OPENCODE_SET_MODEL]: "v1/opencode",
+  [STATISTICS_ENPOINT.STATISTICS_OVERVIEW]: "v1/statistics/overview",
+  [STATISTICS_ENPOINT.STATISTICS_EVENTS]: "v1/statistics/events",
 };

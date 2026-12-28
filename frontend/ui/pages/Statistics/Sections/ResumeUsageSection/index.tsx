@@ -64,7 +64,7 @@ const ResumeUsageSection: FC<IProps> = ({ resumes }) => {
       {hasResumes ? (
         <>
           <div className="flex flex-col gap-4">
-            {resumes
+            {[...resumes]
               .sort((a, b) => b.usage.used - a.usage.used)
               .map((resume) => {
                 const used = resume.usage?.used ?? 0;
@@ -97,11 +97,6 @@ const ResumeUsageSection: FC<IProps> = ({ resumes }) => {
                 </Typography>
               </div>
             ))}
-          </div>
-          <div className="mt-2">
-            <Typography text="small" color="faint">
-              Usage is not a measure of resume quality.
-            </Typography>
           </div>
         </>
       ) : (

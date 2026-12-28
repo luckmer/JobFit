@@ -17,4 +17,5 @@ export const ENDPOINTS = {
   [OPENCODE_ENDPOINT.OPENCODE_SET_MODEL]: "v1/opencode",
   [STATISTICS_ENPOINT.STATISTICS_OVERVIEW]: "v1/statistics/overview",
   [STATISTICS_ENPOINT.STATISTICS_EVENTS]: "v1/statistics/events",
+  [STATISTICS_ENPOINT.STATISTICS_ACTIVITY]: "v1/statistics/activity",
 };

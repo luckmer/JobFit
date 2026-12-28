@@ -104,9 +104,9 @@ export const NewApplicationModal: FC<IProps> = ({
                   )}
                 />
                 {errors.company && (
-                  <span className="text-xs text-destructive">
+                  <Typography color="destructive" text="small">
                     {errors.company.message}
-                  </span>
+                  </Typography>
                 )}
               </div>
               <div className="space-y-1">
@@ -125,9 +125,9 @@ export const NewApplicationModal: FC<IProps> = ({
                   )}
                 />
                 {errors.jobTitle && (
-                  <span className="text-xs text-destructive">
+                  <Typography color="destructive" text="small">
                     {errors.jobTitle.message}
-                  </span>
+                  </Typography>
                 )}
               </div>
               <div className="space-y-1 sm:col-span-2">
@@ -146,9 +146,9 @@ export const NewApplicationModal: FC<IProps> = ({
                   )}
                 />
                 {errors.postingUrl && (
-                  <span className="text-xs text-destructive">
+                  <Typography color="destructive" text="small">
                     {errors.postingUrl.message}
-                  </span>
+                  </Typography>
                 )}
               </div>
             </div>

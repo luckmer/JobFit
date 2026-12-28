@@ -1,7 +1,10 @@
 import type {
   ResumeUsage,
   StageActivity,
+  StatisticsActivityResponse,
   StatisticsEventsResponse,
+  SubmissionActivityBucket,
+  SubmissionInterval,
 } from "@interfaces/statistics/types";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { PayloadType } from "@store/helper";
@@ -11,13 +14,23 @@ export const statisticsStore = "statisticsStore";
 export type IStatisticsStore = {
   resumeUsage: ResumeUsage[];
   stageActivity: StageActivity[];
-  stageActivityCursor?: string;
+  stageActivityCursor: string | null;
+  isLoadingMoreStageActivity: boolean;
+  submissionActivity: SubmissionActivityBucket[];
+  submissionActivityTotal: number;
+  submissionActivityPeak: number;
+  isLoadingSubmissionActivity: boolean;
 };
 
 export const defaultState: IStatisticsStore = {
   resumeUsage: [],
   stageActivity: [],
-  stageActivityCursor: undefined,
+  stageActivityCursor: null,
+  isLoadingMoreStageActivity: false,
+  submissionActivity: [],
+  submissionActivityTotal: 0,
+  submissionActivityPeak: 0,
+  isLoadingSubmissionActivity: false,
 };
 
 export const store = createSlice({
@@ -30,10 +43,59 @@ export const store = createSlice({
     fetchStageActivity(state) {
       return state;
     },
+    fetchSubmissionActivity(
+      state,
+      _: PayloadAction<{
+        dateFrom: string;
+        dateTo: string;
+        interval: SubmissionInterval;
+      }>,
+    ) {
+      state.isLoadingSubmissionActivity = true;
+      return state;
+    },
+    setSubmissionActivity(
+      state,
+      action: PayloadAction<StatisticsActivityResponse>,
+    ) {
+      state.submissionActivity = action.payload.buckets;
+      state.submissionActivityTotal = action.payload.total;
+      state.submissionActivityPeak = action.payload.peak;
+      state.isLoadingSubmissionActivity = false;
+
+      return state;
+    },
+    setSubmissionActivityLoadingFailed(state) {
+      state.isLoadingSubmissionActivity = false;
+      return state;
+    },
+    fetchMoreStageActivity(state) {
+      if (!state.stageActivityCursor || state.isLoadingMoreStageActivity) {
+        return state;
+      }
+
+      state.isLoadingMoreStageActivity = true;
+      return state;
+    },
     setStageActivity(state, action: PayloadAction<StatisticsEventsResponse>) {
       state.stageActivity = action.payload.events;
-      state.stageActivityCursor = action.payload.cursor;
+      state.stageActivityCursor = action.payload.next_cursor;
+      state.isLoadingMoreStageActivity = false;
 
+      return state;
+    },
+    appendStageActivity(
+      state,
+      action: PayloadAction<StatisticsEventsResponse>,
+    ) {
+      state.stageActivity.push(...action.payload.events);
+      state.stageActivityCursor = action.payload.next_cursor;
+      state.isLoadingMoreStageActivity = false;
+
+      return state;
+    },
+    setStageActivityLoadingFailed(state) {
+      state.isLoadingMoreStageActivity = false;
       return state;
     },
     addStageActivity(state, action: PayloadAction<StageActivity>) {

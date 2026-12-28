@@ -20,6 +20,8 @@ from .resume_schema import (
     ResumesResponse,
 )
 from .statistics_schema import (
+    StatsActivityBucket,
+    StatsActivityResponse,
     StatsEventResponse,
     StatsEventSchema,
     StatsOverviewResponse,
@@ -42,6 +44,8 @@ __all__ = [
     "ActiveModelResponse",
     "ActiveModel",
     "AnalyzeCareerResponse",
+    "StatsActivityBucket",
+    "StatsActivityResponse",
     "StatsEventSchema",
     "StatsEventResponse",
     "StatsOverviewResponse",

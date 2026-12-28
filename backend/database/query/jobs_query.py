@@ -59,6 +59,16 @@ LIMIT ? OFFSET ?
 """
 
 
+get_submission_dates_query = """
+SELECT
+    applications.applied_date
+FROM applications
+WHERE applications.applied_date IS NOT NULL
+  AND date(applications.applied_date) BETWEEN date(?) AND date(?)
+ORDER BY date(applications.applied_date) ASC
+"""
+
+
 get_job_by_id_query = """
     SELECT
         jobs.*,

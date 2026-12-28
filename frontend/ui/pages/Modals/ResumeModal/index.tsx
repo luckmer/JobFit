@@ -96,9 +96,9 @@ const ResumeModal: FC<IProps> = ({ open, onOpenChange, onClickSubmit }) => {
                 )}
               />
               {errors.title && (
-                <span className="text-xs text-destructive">
+                <Typography color="destructive" text="small">
                   {errors.title.message}
-                </span>
+                </Typography>
               )}
             </div>
             <div className="space-y-1">
@@ -120,9 +120,9 @@ const ResumeModal: FC<IProps> = ({ open, onOpenChange, onClickSubmit }) => {
                 )}
               />
               {errors.file && (
-                <span className="text-xs text-destructive">
+                <Typography color="destructive" text="small">
                   {errors.file.message}
-                </span>
+                </Typography>
               )}
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -168,16 +168,16 @@ const ResumeModal: FC<IProps> = ({ open, onOpenChange, onClickSubmit }) => {
                   )}
                 />
                 {errors.category && (
-                  <span className="text-xs text-destructive">
+                  <Typography color="destructive" text="small">
                     {errors.category.message}
-                  </span>
+                  </Typography>
                 )}
               </div>
             </div>
             {errors.root && (
-              <span className="text-xs text-destructive">
+              <Typography color="destructive" text="small">
                 {errors.root.message}
-              </span>
+              </Typography>
             )}
           </section>
           <section className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-6 py-4">

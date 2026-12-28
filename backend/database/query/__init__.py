@@ -5,6 +5,7 @@ from .jobs_query import (
     delete_job_events_by_job_id,
     get_job_by_id_query,
     get_job_events,
+    get_submission_dates_query,
     get_user_recent_jobs_query,
     insert_job_application,
     insert_job_event,
@@ -45,5 +46,6 @@ __all__ = [
     "delete_resume",
     "select_resume_by_id",
     "get_job_events",
+    "get_submission_dates_query",
     "count_resume_usage",
 ]

@@ -70,6 +70,8 @@ export const STAGE_CONFIG: Record<
 };
 
 export const ALL_TIME = "All time";
+export const ALL_STAGES = "All stages";
+export const ALL_RESUMES = "All resumes";
 export const PERIOD_TO_TITLE: Record<Period, string> = {
   "7d": "Last 7 days",
   "30d": "Last 30 days",
@@ -83,3 +85,6 @@ export const PERIOD_TO_DAYS: Record<Period, number> = {
   "90d": 90,
   "12m": 365,
 };
+
+export const PERIOD_OPTIONS = [ALL_TIME, ...Object.keys(PERIOD_TO_TITLE)];
+export const STAGE_OPTIONS = [ALL_STAGES, ...COLUMN_IDS];

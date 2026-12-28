@@ -16,6 +16,18 @@ class StatsEventResponse(BaseModel):
     next_cursor: str | None = None
 
 
+class StatsActivityBucket(BaseModel):
+    date: str
+    label: str
+    count: int
+
+
+class StatsActivityResponse(BaseModel):
+    total: int
+    peak: int
+    buckets: list[StatsActivityBucket]
+
+
 class StatsOverviewResponse(BaseModel):
     resume_usage: list[StatsResumeUsage]
 

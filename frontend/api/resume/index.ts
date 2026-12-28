@@ -1,5 +1,3 @@
-"use client";
-
 import type { Resume, ResumeResponse } from "@interfaces/resume/types";
 import { getApi } from "@libs/ApiService";
 import { ENDPOINTS } from "@static/endpoints";

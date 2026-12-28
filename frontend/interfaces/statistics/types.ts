@@ -24,7 +24,21 @@ export type StatisticsOverviewResponse = {
 
 export type StatisticsEventsResponse = {
   events: StageActivity[];
-  cursor?: string;
+  next_cursor: string | null;
+};
+
+export type SubmissionInterval = "week" | "month";
+
+export type SubmissionActivityBucket = {
+  date: string;
+  label: string;
+  count: number;
+};
+
+export type StatisticsActivityResponse = {
+  total: number;
+  peak: number;
+  buckets: SubmissionActivityBucket[];
 };
 
 export type Period = "7d" | "30d" | "90d" | "12m";

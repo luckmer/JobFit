@@ -4,6 +4,7 @@ import { Calendar } from "@components/DayPicker/Calendar";
 import Popover from "@components/Popover/Popover";
 import PopoverContent from "@components/Popover/PopoverContent";
 import PopoverTrigger from "@components/Popover/PopoverTrigger";
+import { Typography } from "@components/Typography";
 import { cn } from "cn";
 import { format, parseISO } from "date-fns";
 import { CalendarIcon } from "lucide-react";
@@ -47,9 +48,9 @@ export const CalendarPicker: FC<IProps> = ({
       >
         <div className="flex flex-row justify-center gap-2">
           <CalendarIcon className="size-3.5 mt-0.5" />
-          <span className="truncate leading-none pt-px select-none ">
+          <Typography truncate color="mutedForeground">
             {date ? format(date, "PPP") : placeholder}
-          </span>
+          </Typography>
         </div>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">

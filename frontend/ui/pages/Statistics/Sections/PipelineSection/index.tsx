@@ -19,12 +19,16 @@ export type IProps = {
 
 const PipelineSection: FC<IProps> = ({ pipelineStages, pipelineChartData }) => {
   const hasPipeline = Object.keys(pipelineStages).length > 0;
+  const tracked = Object.values(pipelineStages).reduce(
+    (sum, value) => sum + (value ?? 0),
+    0,
+  );
 
   return (
     <section className="flex min-w-0 flex-col xl:col-span-5">
       <SectionHeader title="Pipeline">
         <Typography color="faint" text="tiny">
-          14 tracked
+          {tracked} tracked
         </Typography>
       </SectionHeader>
       {hasPipeline ? (

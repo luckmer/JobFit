@@ -16,40 +16,30 @@ const OutcomesSection: FC<IProps> = ({ outcomes, applicationSent }) => {
   const hasOutcomes = Object.values(outcomes).every((val) => val > 0);
 
   return (
-    <section className="flex min-w-0 flex-col xl:col-span-3">
+    <section className="flex min-w-0 flex-col xl:col-span-7">
       <SectionHeader title="Application outcomes">
         <Typography medium color="faint" text="small">
           {applicationSent} sent
         </Typography>
       </SectionHeader>
       {hasOutcomes ? (
-        <>
-          <div className="space-y-0.5">
-            <ProgressStat
-              label="Still active"
-              value={outcomes.active}
-              colorClassName="bg-s-blue"
-            />
-            <ProgressStat
-              label="Offer"
-              value={outcomes.offer}
-              colorClassName="bg-s-teal"
-            />
-            <ProgressStat
-              label="Rejected"
-              value={outcomes.rejected}
-              colorClassName="bg-destructive"
-            />
-          </div>
-
-          <div className="mt-4">
-            <Typography text="small" color="faint" class="leading-relaxed">
-              Each distribution uses {12} dated submissions. Current stages are
-              exclusive; interview history can overlap. Explicit outcomes are
-              not recorded.
-            </Typography>
-          </div>
-        </>
+        <div className="space-y-0.5">
+          <ProgressStat
+            label="Still active"
+            value={outcomes.active}
+            colorClassName="bg-s-blue"
+          />
+          <ProgressStat
+            label="Offer"
+            value={outcomes.offer}
+            colorClassName="bg-s-teal"
+          />
+          <ProgressStat
+            label="Rejected"
+            value={outcomes.rejected}
+            colorClassName="bg-destructive"
+          />
+        </div>
       ) : (
         <EmptyState
           className="flex-1"

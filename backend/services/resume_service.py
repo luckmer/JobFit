@@ -10,8 +10,8 @@ from database.repositories import (
     get_llm_repository,
     get_resume_repository,
 )
-from llm import CV_RATE_PROMPT, CV_SKILLS_PROMPT, Opencode, get_opencode
-from schemas import Resume, ResumeRatingResponse, ResumesResponse
+from llm import CAREER_PROMPT, CV_RATE_PROMPT, CV_SKILLS_PROMPT, Opencode, get_opencode
+from schemas import AnalyzeCareerResponse, Resume, ResumeRatingResponse, ResumesResponse
 from utils import MAX_FILE_SIZE_BYTES, CursorPagination, Quard, get_quard
 
 
@@ -105,6 +105,59 @@ class ResumeService:
             raise HTTPException(status_code=500, detail="Failed to save resume")
         finally:
             self.quard.remove_key(key)
+
+    async def analyze_career(self, filename: str, role: str, description: str):
+        cache_id = self.llm_repository.build_cache_key(
+            filename + role + description + self.opencode.model
+        )
+
+        try:
+            cache = self.llm_repository.get(cache_id)
+        except Exception:
+            raise HTTPException(status_code=500, detail="Failed to read cache")
+
+        if cache is not None:
+            return AnalyzeCareerResponse(response=cache.message)
+
+        try:
+            content = self.resume_repository.get_resume_data(filename)
+        except Exception:
+            raise HTTPException(status_code=500, detail="Failed to load resume")
+
+        if content is None:
+            raise HTTPException(status_code=404, detail="Resume not found")
+
+        prompt = (
+            CAREER_PROMPT.replace("<resume>", content)
+            .replace("<role>", role)
+            .replace("<job_description>", description)
+        )
+
+        if not self.quard.add_key(cache_id):
+            raise HTTPException(
+                status_code=409, detail="Analyze is already being generated"
+            )
+
+        try:
+            try:
+                model = self.llm_repository.get_active_model()
+                if model is not None:
+                    self.opencode.insert_model(model.model)
+
+                analyze = await self.opencode.prompt(prompt)
+            except Exception:
+                raise HTTPException(
+                    status_code=502, detail="Failed to generate analyze"
+                )
+
+            try:
+                self.llm_repository.save(cache_id, analyze)
+            except Exception:
+                raise HTTPException(status_code=500, detail="Failed to save analyze")
+
+            return AnalyzeCareerResponse(response=analyze)
+        finally:
+            self.quard.remove_key(cache_id)
 
     async def rate_resume(self, filename: str, url: str) -> ResumeRatingResponse:
         cache_id = self.llm_repository.build_cache_key(

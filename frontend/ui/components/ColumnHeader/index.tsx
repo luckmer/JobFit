@@ -25,7 +25,7 @@ export type IProps = {
 export const ColumnHeader: FC<IProps> = ({ title, total, color }) => {
   return (
     <div className="flex h-11 shrink-0 items-center gap-2 px-3 border-b border-b-active">
-      <span className={cn(DOT_COLORS[color], "h-1.5 w-1.5 rounded-full")} />
+      <div className={cn(DOT_COLORS[color], "h-1.5 w-1.5 rounded-full")} />
       <Typography
         uppercase
         text="tiny"

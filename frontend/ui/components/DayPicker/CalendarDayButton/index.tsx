@@ -48,4 +48,4 @@ function CalendarDayButton({
   );
 }
 
-export { type Calendar, CalendarDayButton };
+export { CalendarDayButton };

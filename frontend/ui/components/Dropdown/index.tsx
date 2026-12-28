@@ -2,6 +2,7 @@ import { Button } from "@components/Buttons/Button";
 import Popover from "@components/Popover/Popover";
 import PopoverContent from "@components/Popover/PopoverContent";
 import PopoverTrigger from "@components/Popover/PopoverTrigger";
+import { Typography } from "@components/Typography";
 import { cn } from "cn";
 import { Check, Dot } from "lucide-react";
 import { useState } from "react";
@@ -11,6 +12,7 @@ export interface DropdownProps<T extends string | number> {
   activeElement?: T;
   placeholder: string;
   onSelect?: (id: T) => void;
+  getLabel?: (item: T) => string;
 }
 
 export const Dropdown = <T extends string | number>({
@@ -18,6 +20,7 @@ export const Dropdown = <T extends string | number>({
   activeElement,
   placeholder,
   onSelect,
+  getLabel,
 }: DropdownProps<T>) => {
   const [open, setOpen] = useState(false);
 
@@ -25,6 +28,11 @@ export const Dropdown = <T extends string | number>({
     onSelect?.(item);
     setOpen(false);
   };
+
+  const activeLabel =
+    activeElement !== undefined
+      ? (getLabel?.(activeElement) ?? String(activeElement))
+      : placeholder;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -42,9 +50,9 @@ export const Dropdown = <T extends string | number>({
       >
         <div className="flex flex-row justify-center gap-2">
           <Dot className="size-3.5 mt-0.5" />
-          <span className="truncate leading-none pt-px select-none">
-            {activeElement !== undefined ? activeElement : placeholder}
-          </span>
+          <Typography truncate color="mutedForeground">
+            {activeLabel}
+          </Typography>
         </div>
       </PopoverTrigger>
       <PopoverContent
@@ -55,8 +63,9 @@ export const Dropdown = <T extends string | number>({
         <ul className="flex flex-col">
           {data.map((item) => {
             const isSelected = activeElement === item;
+            const label = getLabel?.(item) ?? String(item);
             return (
-              <li key={item}>
+              <li key={String(item)}>
                 <button
                   type="button"
                   onClick={() => handleSelect(item)}
@@ -65,8 +74,8 @@ export const Dropdown = <T extends string | number>({
                     isSelected && "bg-white/10",
                   )}
                 >
-                  {item}
-                  {isSelected && <Check className="size-4" />}
+                  <Typography truncate>{label}</Typography>
+                  {isSelected && <Check className="size-4 shrink-0" />}
                 </button>
               </li>
             );

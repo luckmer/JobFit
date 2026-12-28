@@ -1,3 +1,5 @@
+export type Outcome = "active" | "offer" | "rejected";
+
 export type ColumnId =
   | "new"
   | "ranked"

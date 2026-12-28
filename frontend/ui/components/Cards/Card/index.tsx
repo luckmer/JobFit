@@ -55,7 +55,7 @@ export const Card: FC<IProps> = ({
         </Typography>
         {rank && (
           <>
-            <span className="h-1 w-1 rounded-full bg-s-blue" />
+            <div className="h-1 w-1 rounded-full bg-s-blue" />
             <Typography text="small" color="faint">
               {rank}
             </Typography>

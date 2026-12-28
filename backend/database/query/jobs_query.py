@@ -45,6 +45,29 @@ INSERT INTO job_events (job_id, stage, event_date, note)
 VALUES (?, ?, ?, ?)
 """
 
+get_job_events = """
+SELECT
+    job_events.id,
+    job_events.job_id,
+    jobs.company,
+    job_events.stage,
+    job_events.event_date
+FROM job_events
+INNER JOIN jobs ON jobs.id = job_events.job_id
+ORDER BY job_events.event_date DESC, job_events.id DESC
+LIMIT ? OFFSET ?
+"""
+
+
+get_submission_dates_query = """
+SELECT
+    applications.applied_date
+FROM applications
+WHERE applications.applied_date IS NOT NULL
+  AND date(applications.applied_date) BETWEEN date(?) AND date(?)
+ORDER BY date(applications.applied_date) ASC
+"""
+
 
 get_job_by_id_query = """
     SELECT

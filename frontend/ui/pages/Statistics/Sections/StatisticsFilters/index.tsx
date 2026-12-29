@@ -15,6 +15,7 @@ import {
   PERIOD_TO_TITLE,
   STAGE_CONFIG,
   STAGE_OPTIONS,
+  TITLE_TO_COLUMN_ID,
 } from "@static/constants";
 import { Search, X } from "lucide-react";
 import { type FC, useMemo } from "react";
@@ -116,7 +117,16 @@ export const StatisticsFilters: FC<IProps> = ({ resumes }) => {
                   activeElement={field.value}
                   getLabel={getLabel}
                   placeholder={placeholder}
-                  onSelect={field.onChange}
+                  onSelect={(val) => {
+                    if (
+                      field.name === "stage" &&
+                      typeof TITLE_TO_COLUMN_ID[val] !== "undefined"
+                    ) {
+                      field.onChange(TITLE_TO_COLUMN_ID[val]);
+                    } else {
+                      field.onChange(val);
+                    }
+                  }}
                 />
               )}
             />

@@ -13,6 +13,8 @@ export interface DropdownProps<T extends string | number> {
   placeholder: string;
   onSelect?: (id: T) => void;
   getLabel?: (item: T) => string;
+  children?: React.JSX.Element;
+  fit?: boolean;
 }
 
 export const Dropdown = <T extends string | number>({
@@ -21,6 +23,8 @@ export const Dropdown = <T extends string | number>({
   placeholder,
   onSelect,
   getLabel,
+  children,
+  fit,
 }: DropdownProps<T>) => {
   const [open, setOpen] = useState(false);
 
@@ -38,14 +42,16 @@ export const Dropdown = <T extends string | number>({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={
-          <Button
-            disabled={!data.length}
-            variant="outline"
-            className={cn(
-              "justify-start text-left font-normal border-border hover:border-muted-foreground/40 bg-input w-full h-9 py-2",
-              !activeElement && "text-muted-foreground",
-            )}
-          />
+          children ?? (
+            <Button
+              disabled={!data.length}
+              variant="outline"
+              className={cn(
+                "justify-start text-left font-normal border-border hover:border-muted-foreground/40 bg-input w-full h-9 py-2",
+                !activeElement && "text-muted-foreground",
+              )}
+            />
+          )
         }
       >
         <div className="flex flex-row justify-center gap-2">
@@ -58,7 +64,7 @@ export const Dropdown = <T extends string | number>({
       <PopoverContent
         align="start"
         anchorWidth
-        className="max-h-50 overflow-y-auto"
+        className={cn("max-h-50 overflow-y-auto", fit && "w-fit")}
       >
         <ul className="flex flex-col">
           {data.map((item) => {

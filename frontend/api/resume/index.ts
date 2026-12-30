@@ -22,3 +22,13 @@ export const createResumeApi = async (data: FormData): Promise<Resume> => {
     throw err;
   }
 };
+
+export const deleteResumeApi = async (id: number) => {
+  const api = getApi();
+  try {
+    return await api.delete(`${ENDPOINTS.RESUME_DELETE}/${id}`);
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
+};

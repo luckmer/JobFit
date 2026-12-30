@@ -13,6 +13,7 @@ import { type IFiltersForm, ResumesFilters } from "./Sections/ResumesFilters";
 
 export interface IProps {
   onClickAddResume: () => void;
+  onClickDeleteResume: (id: number) => void;
   resumes: Resume[];
   isLoadingResumes: boolean;
 }
@@ -21,6 +22,7 @@ const MyResumes: FC<IProps> = ({
   resumes,
   isLoadingResumes,
   onClickAddResume,
+  onClickDeleteResume,
 }) => {
   const form = useForm<IFiltersForm>({
     defaultValues: {
@@ -121,7 +123,9 @@ const MyResumes: FC<IProps> = ({
                   created_at={resume.created_at}
                   updated_at={resume.updated_at}
                   skills={JSON.parse(resume.skills)}
-                  onClick={() => {}}
+                  onClickDeleteResume={() => {
+                    onClickDeleteResume(resume.id);
+                  }}
                 />
               ))
             )}

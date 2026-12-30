@@ -1,8 +1,20 @@
-import { createResumeApi, getResumesApi } from "@api/resume";
+import {
+  createResumeApi,
+  deleteResumeApi,
+  getResumesApi,
+} from "@api/resume";
 import type { Resume } from "@interfaces/resume/types";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { type PayloadTypes, resumeActions } from "@store/reducers/resume";
-import { all, call, put, takeEvery, takeLatest } from "typed-redux-saga";
+import { resumeSelector } from "@store/selectors/resume";
+import {
+  all,
+  call,
+  put,
+  select,
+  takeEvery,
+  takeLatest,
+} from "typed-redux-saga";
 import { v7 } from "uuid";
 export function* fetchResumes() {
   const data = yield* call(getResumesApi);
@@ -45,8 +57,31 @@ export function* createResume(
   }
 }
 
+export function* deleteResume(
+  action: PayloadAction<PayloadTypes["deleteResume"]>,
+) {
+  const resumes = yield* select(resumeSelector.resumes);
+  const deletedResume = resumes.find((resume) => resume.id === action.payload);
+
+  if (!deletedResume) {
+    return;
+  }
+
+  try {
+    yield* put(resumeActions.removeResume(action.payload));
+    yield* call(deleteResumeApi, action.payload);
+  } catch (err) {
+    yield* put(resumeActions.setResume(deletedResume));
+    console.error("failed to delete resume", err);
+  }
+}
+
 export function* fetchResumesSaga() {
   yield* takeLatest(resumeActions.fetchResumes, fetchResumes);
+}
+
+export function* deleteResumeSaga() {
+  yield* takeEvery(resumeActions.deleteResume, deleteResume);
 }
 
 export function* createResumeSaga() {
@@ -54,5 +89,5 @@ export function* createResumeSaga() {
 }
 
 export function* resumeRootSaga() {
-  yield all([fetchResumesSaga(), createResumeSaga()]);
+  yield all([fetchResumesSaga(), createResumeSaga(), deleteResumeSaga()]);
 }

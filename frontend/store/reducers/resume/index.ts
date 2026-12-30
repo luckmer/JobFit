@@ -23,7 +23,6 @@ export const store = createSlice({
     fetchResumes(state) {
       return state;
     },
-
     setResumes(
       state,
       action: PayloadAction<{
@@ -44,11 +43,13 @@ export const store = createSlice({
       state.resumes.push(resume.payload);
       return state;
     },
-
     removeDefaultResume(state, action: PayloadAction<string>) {
       state.resumes = state.resumes.filter(
         (resume) => resume.default_id !== action.payload,
       );
+      return state;
+    },
+    deleteResume(state, _: PayloadAction<number>) {
       return state;
     },
     removeResume(state, action: PayloadAction<number>) {

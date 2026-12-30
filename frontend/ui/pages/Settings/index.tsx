@@ -1,6 +1,6 @@
 "use client";
 
-import SettingsCard from "@components/Cards/SettingsCard";
+import { Button } from "@components/Buttons/Button";
 import { Dropdown } from "@components/Dropdown";
 import { Typography } from "@components/Typography";
 import type {
@@ -12,10 +12,19 @@ import { type FC, useCallback, useMemo } from "react";
 export type IProps = {
   models: OpencodeModelsResponse[];
   activeModel: OpencodeActiveModelResponse;
-  onSelectModel: (model: OpencodeModelsResponse) => void;
+  onSelectModel: (
+    model: OpencodeModelsResponse,
+    reasoningEffort?: string | null,
+  ) => void;
+  onResetPreferences: () => void;
 };
 
-const Setting: FC<IProps> = ({ models, activeModel, onSelectModel }) => {
+const Setting: FC<IProps> = ({
+  models,
+  activeModel,
+  onSelectModel,
+  onResetPreferences,
+}) => {
   const modelsName = useMemo(() => models.map((model) => model.name), [models]);
 
   const modelNameToModels = useMemo(
@@ -41,13 +50,33 @@ const Setting: FC<IProps> = ({ models, activeModel, onSelectModel }) => {
     [activeModel.model_id, modelIdToModels],
   );
 
+  const reasoningEfforts = useMemo(
+    () => model?.reasoningEfforts ?? [],
+    [model],
+  );
+
   const handleSelectModel = useCallback(
     (option: string) => {
       const data = modelNameToModels[option];
       if (!data) return;
-      onSelectModel(data);
+
+      const currentEffort = activeModel.reasoning_effort;
+      const reasoningEffort =
+        currentEffort && data.reasoningEfforts.includes(currentEffort)
+          ? currentEffort
+          : null;
+
+      onSelectModel(data, reasoningEffort);
     },
-    [modelNameToModels, onSelectModel],
+    [activeModel.reasoning_effort, modelNameToModels, onSelectModel],
+  );
+
+  const handleSelectReasoningEffort = useCallback(
+    (reasoningEffort: string) => {
+      if (!model) return;
+      onSelectModel(model, reasoningEffort);
+    },
+    [model, onSelectModel],
   );
 
   return (
@@ -59,26 +88,56 @@ const Setting: FC<IProps> = ({ models, activeModel, onSelectModel }) => {
           </Typography>
         </div>
       </section>
-      <section className="min-h-0 flex-1 overflow-y-auto p-6 justify-center flex">
-        <SettingsCard title="Models">
-          <div className="flex flex-row gap-4">
-            <div className="w-full flex">
-              <Dropdown
-                data={modelsName}
-                placeholder="Select model"
-                onSelect={handleSelectModel}
-                activeElement={model?.name}
-              />
-            </div>
-            {/* <div className="w-full flex">
-              <Dropdown
-                data={model?.reasoning_efforts ?? []}
-                placeholder="Select model"
-                activeElement={undefined}
-              />
-            </div> */}
+      <section className="min-h-0 w-full max-w-5xl flex-1 divide-y divide-border/60 overflow-y-auto p-6">
+        <div className="grid gap-4 py-5 sm:grid-cols-[minmax(0,1fr)_280px] sm:items-center">
+          <div>
+            <Typography>Preferred model</Typography>
+            <Typography text="small" color="mutedForeground" class="mt-1">
+              Model for analyses.
+            </Typography>
           </div>
-        </SettingsCard>
+          <Dropdown
+            data={modelsName}
+            placeholder="Select model"
+            onSelect={handleSelectModel}
+            activeElement={model?.name}
+          />
+        </div>
+        <div className="grid gap-4 py-5 sm:grid-cols-[minmax(0,1fr)_280px] sm:items-center">
+          <div>
+            <Typography>Reasoning strength</Typography>
+            <Typography text="small" color="mutedForeground" class="mt-1">
+              Lighter reasoning. Higher effort may take longer.
+            </Typography>
+          </div>
+          <Dropdown
+            data={reasoningEfforts}
+            placeholder={
+              reasoningEfforts.length
+                ? "Select reasoning effort"
+                : "Not supported"
+            }
+            onSelect={handleSelectReasoningEffort}
+            activeElement={activeModel.reasoning_effort ?? undefined}
+          />
+        </div>
+        <div className="grid gap-4 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <div>
+            <Typography>Reset preferences</Typography>
+            <Typography text="small" color="mutedForeground" class="mt-1">
+              Restore the default model and balanced strength. Workspace records
+              stay unchanged.
+            </Typography>
+          </div>
+          <Button
+            variant="ghost"
+            type="button"
+            onClick={onResetPreferences}
+            className="w-full justify-center text-muted-foreground hover:text-white sm:w-auto sm:justify-start"
+          >
+            Reset preferences
+          </Button>
+        </div>
       </section>
     </main>
   );

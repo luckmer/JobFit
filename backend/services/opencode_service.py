@@ -62,10 +62,26 @@ class OpencodeService:
     async def set_model(self, model: insertModelSchema) -> ActiveModelResponse:
         models = await self.get_models()
 
-        if not any(
-            m.id == model.id and m.provider_id == model.provider_id for m in models
-        ):
+        selected = next(
+            (
+                m
+                for m in models
+                if m.id == model.id and m.provider_id == model.provider_id
+            ),
+            None,
+        )
+
+        if selected is None:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unknown model")
+
+        reasoning_effort = model.reasoning_effort
+        if (
+            reasoning_effort is not None
+            and reasoning_effort not in selected.reasoning_efforts
+        ):
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST, "Unknown reasoning effort"
+            )
 
         llm_model = self.opencode.create_model(model.id, model.provider_id)
 
@@ -79,13 +95,19 @@ class OpencodeService:
 
         try:
             try:
-                self.llm_repository.set_active_model(llm_model)
+                self.llm_repository.set_active_model(llm_model, reasoning_effort)
             except Exception:
                 raise HTTPException(
                     status.HTTP_500_INTERNAL_SERVER_ERROR, "Failed to set model"
                 )
 
-            return ActiveModelResponse(provider_id=model.provider_id, model_id=model.id)
+            self.opencode.insert_model(llm_model, reasoning_effort)
+
+            return ActiveModelResponse(
+                provider_id=model.provider_id,
+                model_id=model.id,
+                reasoning_effort=reasoning_effort,
+            )
         finally:
             self.quard.remove_key(key)
 
@@ -96,11 +118,19 @@ class OpencodeService:
                 default_model = self.opencode.model
                 raw = self.opencode.resolve_model(default_model)
                 providerID, id = raw["providerID"], raw["id"]
-                return ActiveModelResponse(provider_id=providerID, model_id=id)
+                return ActiveModelResponse(
+                    provider_id=providerID,
+                    model_id=id,
+                    reasoning_effort=self.opencode.reasoning_effort,
+                )
 
             raw = self.opencode.resolve_model(model.model)
             providerID, id = raw["providerID"], raw["id"]
-            return ActiveModelResponse(provider_id=providerID, model_id=id)
+            return ActiveModelResponse(
+                provider_id=providerID,
+                model_id=id,
+                reasoning_effort=model.reasoning_effort,
+            )
 
         except Exception:
             raise HTTPException(

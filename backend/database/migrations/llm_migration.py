@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS llm_cache (
 
 llm_profile_table = """
 CREATE TABLE IF NOT EXISTS llm_profile_table (
-  id    INTEGER PRIMARY KEY CHECK (id = 1),
-  model TEXT NOT NULL
+  id               INTEGER PRIMARY KEY CHECK (id = 1),
+  model            TEXT NOT NULL,
+  reasoning_effort TEXT
 );
 """

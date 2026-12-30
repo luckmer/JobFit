@@ -16,7 +16,7 @@ export type OpencodeModelsResponse = {
   factory?: string;
   capabilities: OpencodeCapabilities;
   limits: OpencodeLimits;
-  reasoning_efforts: string[];
+  reasoningEfforts: string[];
   free: boolean;
   released_at: number;
 };
@@ -24,9 +24,11 @@ export type OpencodeModelsResponse = {
 export type OpencodeActiveModelResponse = {
   provider_id: string;
   model_id: string;
+  reasoning_effort?: string | null;
 };
 
 export type NewModelPayload = {
   id: string;
   provider_id: string;
+  reasoning_effort?: string | null;
 };

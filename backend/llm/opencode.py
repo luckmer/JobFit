@@ -9,6 +9,7 @@ from .server import LLMServer, get_llm_server
 class Opencode:
     def __init__(self) -> None:
         self.model = "opencode/deepseek-v4.1-flash-free"
+        self.reasoning_effort: str | None = None
         self._server: LLMServer | None = None
         self._client: LLMClient | None = None
 
@@ -32,8 +33,11 @@ class Opencode:
             self._server.stop()
             self._server = self._client = None
 
-    def insert_model(self, model: str) -> None:
+    def insert_model(
+        self, model: str, reasoning_effort: str | None = None
+    ) -> None:
         self.model = model
+        self.reasoning_effort = reasoning_effort
 
     def resolve_model(self, model: str) -> dict[str, str]:
         provider, id = model.split("/", 1)
@@ -51,7 +55,9 @@ class Opencode:
             raise LLMClientError
 
         model = self.resolve_model(self.model)
-        session = await self._client.create_client_session(model)
+        session = await self._client.create_client_session(
+            model, variant=self.reasoning_effort
+        )
 
         return session
 

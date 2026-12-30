@@ -23,6 +23,7 @@ export function* setModel(action: PayloadAction<PayloadTypes["setModel"]>) {
     const payload: NewModelPayload = {
       id: action.payload.newModel.id,
       provider_id: action.payload.activeModel.provider_id,
+      reasoning_effort: action.payload.reasoningEffort ?? null,
     };
 
     const activeModel = yield* call(setModelApi, payload);

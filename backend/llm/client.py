@@ -89,9 +89,14 @@ class LLMClient:
         raise TimeoutError(f"No idle message for session {session_id} within 120s")
 
     async def create_client_session(
-        self, model: dict[str, str], **kwargs: Any
+        self,
+        model: dict[str, str],
+        variant: str | None = None,
+        **kwargs: Any,
     ) -> SessionResponse:
         kwargs.setdefault("model", model)
+        if variant is not None:
+            kwargs["variant"] = variant
         response = await self.request(
             "POST",
             "/api/session",

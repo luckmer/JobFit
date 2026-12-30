@@ -33,10 +33,19 @@ class ResumeService:
         text = "\n".join(page.extract_text() or "" for page in pdf.pages)
         return text
 
-    async def extract_skills(self, text: str) -> str:
+    def _get_active_profile(self) -> tuple[str, str | None]:
         model = self.llm_repository.get_active_model()
-        if model is not None:
-            self.opencode.insert_model(model.model)
+        if model is None:
+            return self.opencode.model, self.opencode.reasoning_effort
+        return model.model, model.reasoning_effort
+
+    def _apply_active_profile(self) -> tuple[str, str | None]:
+        model, reasoning_effort = self._get_active_profile()
+        self.opencode.insert_model(model, reasoning_effort)
+        return model, reasoning_effort
+
+    async def extract_skills(self, text: str) -> str:
+        self._apply_active_profile()
 
         prompt = CV_SKILLS_PROMPT.replace("{cv_text}", text)
         skills = await self.opencode.prompt(prompt)
@@ -107,8 +116,17 @@ class ResumeService:
             self.quard.remove_key(key)
 
     async def analyze_career(self, filename: str, role: str, description: str):
+        try:
+            model, reasoning_effort = self._get_active_profile()
+        except Exception:
+            raise HTTPException(status_code=500, detail="Failed to load model")
+
         cache_id = self.llm_repository.build_cache_key(
-            filename + role + description + self.opencode.model
+            filename
+            + role
+            + description
+            + model
+            + (reasoning_effort or "")
         )
 
         try:
@@ -140,10 +158,7 @@ class ResumeService:
 
         try:
             try:
-                model = self.llm_repository.get_active_model()
-                if model is not None:
-                    self.opencode.insert_model(model.model)
-
+                self._apply_active_profile()
                 analyze = await self.opencode.prompt(prompt)
             except Exception:
                 raise HTTPException(
@@ -160,8 +175,13 @@ class ResumeService:
             self.quard.remove_key(cache_id)
 
     async def rate_resume(self, filename: str, url: str) -> ResumeRatingResponse:
+        try:
+            model, reasoning_effort = self._get_active_profile()
+        except Exception:
+            raise HTTPException(status_code=500, detail="Failed to load model")
+
         cache_id = self.llm_repository.build_cache_key(
-            filename + url + self.opencode.model
+            filename + url + model + (reasoning_effort or "")
         )
 
         try:
@@ -189,10 +209,7 @@ class ResumeService:
 
         try:
             try:
-                model = self.llm_repository.get_active_model()
-                if model is not None:
-                    self.opencode.insert_model(model.model)
-
+                self._apply_active_profile()
                 rating = await self.opencode.prompt(prompt)
             except Exception:
                 raise HTTPException(status_code=502, detail="Failed to generate rating")

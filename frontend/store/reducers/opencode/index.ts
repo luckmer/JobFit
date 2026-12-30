@@ -35,6 +35,7 @@ export const store = createSlice({
       _: PayloadAction<{
         activeModel: OpencodeActiveModelResponse;
         newModel: OpencodeModelsResponse;
+        reasoningEffort?: string | null;
       }>,
     ) {
       return state;
